@@ -28,12 +28,38 @@ That's all you need for a working module.
 
 To make your module more useful, create sub-directories. 
 * The module's interior folders must also be compatible with JavaScript variables.
+* The module's interior folders must not be named "modules"
+* * To create child modules, make a folder named `modules` and create modules in it.
+* * Fetch those modules using `this.fetch("folderName")` from it's parent.
 * Inside of the interior folders, create files.
 * * The files must be either JavaScript, CSS, or partial HTML documents.
 * * JavaScript files must end with `.js`.
 * * CSS files must end with `.css`.
 * * Partial HTML documents must end with `.htm`.
 * * Apart from the extension, the filename must be compatible with JavaScript variables.
+
+Example 2: *(`foo` module with a child `bar` module and some extra stuff)*
+```
+- /src
+- - /module
+- - - /foo
+- - - - /modules
+- - - - - /bar
+- - - - - - /scripts
+- - - - - - - BarClass.js
+- - - - - - - events.js
+- - - - - - /ui
+- - - - - - - display.htm
+- - - - - - - interactive.css
+- - - - - - main.js
+(foo) - /loaders
+- - - - - barLoader.js
+- - - - /ui
+- - - - - list.css
+- - - - - listModules.htm
+- - - - main.js
+```
+
 
 ## What Modules Do
 * **Separate concerns** 
