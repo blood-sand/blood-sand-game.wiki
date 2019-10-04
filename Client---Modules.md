@@ -1,9 +1,39 @@
 ## Abstract
 Modules were put in the browser to give developers a way to encapsulate code and share data more safely. Using modules allows developers to separate concerns, share data, and keep files small. Modules don't restrict you completely, and allow you to get work done. Because of the nature of JavaScript in the browser, developers still need to be smart about not polluting global. Thankfully, Modules provide a means of sharing data so that it's easy to get work done without performing bad practices that end up hindering development speed in the long run.
 
-Modules are very fast. They get compiled into a single JavaScript file- the CSS, HTML, and JavaScript from all of the modules are all built and compressed together. This should lead to a smoother transition to a solid offline experience when the time comes to make that switch. For the current state of the project, this allows us to handle all of the navigation in the browser. Load times are ridiculously fast after cache, and faster than most web-sites before cache. In the future, modules may be optimized further to reduce the first-time-visitor load times by deferring modules that aren't needed right away. With modern web browsers, it's possible to build our own caching system, so modules are simply the best way to go all around. (Correct me if I'm wrong.)
+## How Modules Are Stored and Loaded
+Modules get compiled into a single JavaScript file- the CSS, HTML, and JavaScript from all of the modules are all built and compressed together. When the browser loads, modules do not execute until they are *fetched*. 
 
-Modules have advantages of structured programming (such as speed or quick little scripts with little boiler plate), advantages of Object Oriented Programming (loosely coupled, clear design), and of course JavaScript gives us exceptional Functional Programming advantages like first-class functions, event listeners, proxy objects, and so much more.
+### The Module Dev Environment and Creating a Module
+* Start with a root folder. In this project, that folder is `/src/module/`. 
+* From there, you may create modules by creating a folder. 
+* * The name of the folder is the name of the module. There's no need to label your module anywhere else.
+* * The name of the folder must be compatible with a JavaScript variable syntax.
+* * * It must not start with a number.
+* * * It must not have special characters, except for `_`.
+* * * Lower case and upper case alphanumeric characters are fine.. Except when it breaks the first rule.
+* Every module has only a single file called `main.js`. The file cannot be named anything else.
+
+Example *(modules `foo`, and `bar`)*:
+```
+- /src
+- - /module
+- - - /foo
+- - - - main.js
+- - - /bar
+- - - - main.js
+```
+
+That's all you need for a working module.
+
+To make your module more useful, create sub-directories. 
+* The module's interior folders must also be compatible with JavaScript variables.
+* Inside of the interior folders, create files.
+* * The files must be either JavaScript, CSS, or partial HTML documents.
+* * JavaScript files must end with `.js`.
+* * CSS files must end with `.css`.
+* * Partial HTML documents must end with `.htm`.
+* * Apart from the extension, the filename must be compatible with JavaScript variables.
 
 ## What Modules Do
 * **Separate concerns** 
