@@ -60,6 +60,7 @@ Example 2: *(`foo` module with a child `bar` module and some extra stuff)*
 - - - - main.js
 ```
 
+***
 
 ## What Modules Do
 * **Separate concerns** 
@@ -79,3 +80,110 @@ Example 2: *(`foo` module with a child `bar` module and some extra stuff)*
 * * JavaScript files have a `share` member, similar to the `state` member mentioned above. Unlike `state`, the `share` object is exposed to sibling modules.
 * * Modules may have child modules. When you fetch a module (using `this.fetch()` for children or `modules.fetch()` for top-level modules) you can access all members of the module's prototype. For example, you can access `state`, `share`, any HTML file, or anything explicitly exposed.
 
+***
+
+# API
+## `window` exposed members
+The following are global variables (you can often reference them without using `window.`)
+
+#### `window.__SHARE__` (**RESTRICTED** Object)
+> **WARNING:** `__SHARE__` is marked for removal. Always use `this.share` instead.
+
+All modules reference `__SHARE__` with `this.share`. Though, `__SHARE__` currently exists and is exposed on global, DO NOT REFERENCE `__SHARE__` directly. 
+ 
+#### `window.modules` (Object) 
+The top-level modules are stored in `window.modules`. 
+Modules must not be named any of the following: 
+* `fetch`
+* `share`
+* `modules`
+* `state`
+* any reserved word (yield, return, for, while, in, with, etc)
+
+#### `modules.fetch(String name)` (Function) 
+Constructs a module named `name`. The first time the module is fetched, it's `loaded` property is set to `false`. Any subsequent calls, `loaded` is set to `true`.
+
+#### `modules.share` (Object)
+An object that is shared by all of the modules and constructed prototypes.
+
+#### `modules.MODULE_NAME` (Constructor)
+A reference to every **available** top-level module is referenced as a member of `modules`. 
+
+> **Note:** There's no guarantee your module is **available**, so never instantiate your modules using `new modules.MODULE_NAME`. Always use `modules.fetch("MODULE_NAME")` instead. 
+
+***
+
+## Constructed Module Members
+These are members available within your module. 
+> For example, these members are available under `this` within `main.js` and any `.js` file in a sub-directory.
+
+### `this.parent`
+For top-level modules, `this.parent` is a reference to `window`. For child modules, `parent` is a reference to their nearest parent's prototype.
+
+##### Example:
+Assume a directory structure like so:
+```
+modules/
+- foo/
+- - modules/
+- - - bar/
+- - - - main.js
+- - main.js
+```
+***`foo/main.js`***
+```
+let bar = this.modules.fetch('bar');
+bar.parent === this; // true
+```
+***`foo/modules/bar/main.js`***
+```
+this.parent === window.modules.foo.prototype; // true
+```
+
+### `this.state`
+An object used to share state with different files within the same module.
+
+#### Example:
+Assume a directory structure like so:
+```
+modules/
+- food/
+- - control/
+- - - events.js
+- - hook/
+- - - comms.js
+- - main.js
+```
+***`food/main.js`***
+```
+// Only load this file once:
+if (this.loaded) {
+    return;
+}
+
+// Create a property to store food:
+this.state.food = 0;
+
+// Instantiate comms and events
+new this.hook.comms();
+new this.control.events();
+```
+***`food/hook/comms.js`***
+```
+const self = this;
+// Listen for the server to change the value of "food"
+socket.on("food-change", amount => {
+    // update state.food with the amount of "food" from server.
+    self.state.food = amount;
+});
+```
+***`food/control/events.js`***
+```
+const self = this;
+// Listen for an input named "food" to change
+$('#food input[name=food]').on('change', function (e) {
+    // Update state.food with the value of the "food" input
+    self.state.food = $(this).val();
+});
+```
+The above module separates the concern of browser events from the concern of server events.
