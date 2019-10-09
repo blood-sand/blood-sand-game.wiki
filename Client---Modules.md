@@ -186,4 +186,5 @@ $('#food input[name=food]').on('change', function (e) {
     self.state.food = $(this).val();
 });
 ```
-The above module separates the concern of browser events from the concern of server events.
+The above module separates the concern of browser events from the concern of server events. The above is incomplete because we haven't yet listened for changes on state to sync the server and client. 
+
