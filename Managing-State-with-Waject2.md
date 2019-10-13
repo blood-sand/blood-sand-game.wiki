@@ -1,8 +1,29 @@
 # What is a Waject?
 `waject()` is a JavaScript library for managing state. The version used on *Blood and Sand* is upgraded to be more modern by utilizing **Proxy**, and is not documented anywhere but here as of this writing.
 
-## `waject(`*`Object`*`target) ->`*`Proxy`*
-`waject` is an extendable function that converts a target object into a proxy that may be used to listen for changes on `get` or `set` occurrences.
+The `waject` constructor has extensions that may be created to add functionality to future calls to `waject`.
+
+## Purpose
+`waject` is an extendable function that converts a target object into a proxy. The returned proxy may then be used to listen for changes on `get` or `set` occurrences. 
+
+**Listening on `set` occurrences is useful:**
+* for keeping HTML elements in sync with objects.
+* for keeping server-side objects in sync with client-side objects.
+* for objects which contain data that, when changed, should have side-effects on other data in the same object or outside of the object.
+
+**Listening on `get` occurrences is useful:**
+* for data that is built using an algorithm.
+
+# Syntax
+> `waject(target)`
+
+#### Parameters
+> *`Object`*__`target`__
+
+A target object to wrap with `Proxy`. It can be any sort of object, including a native array, a function or even another proxy.
+
+#### Return value
+A newly created Proxy with all defined extensions attached.
 
 ### Example:
 ```
@@ -22,3 +43,5 @@ example.message = "Goodnight";
 
 console.log(example.message); // "Goodnight"
 ```
+
+#### *`[[waject]]`*`.`**`on`**`(`*`String`*`group,(`*`String`*`property,)`*`Function`*`callback)`
