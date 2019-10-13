@@ -25,7 +25,7 @@ A target object to wrap with `Proxy`. It can be any sort of object, including a 
 #### Return value
 A newly created Proxy with all defined extensions attached.
 
-### Example:
+##### Example:
 ```
 // Create a waject
 let example = waject({
@@ -42,6 +42,29 @@ example.message = "Goodnight";
 // console logs "message changed to Goodnight"
 
 console.log(example.message); // "Goodnight"
+```
+
+#### Traps
+The returned proxy has a `get` trap and a `set` trap.
+
+Both traps follow this order of interception:
+* **Extensions** are intercepted first.
+* * `get` will return the extension function, bound to the waject instance.
+* * `set` will return false, and log a warning:
+* * * `Waject: Ignoring set to '${prop}' property, because it's an extension.`
+
+# Extensions
+Extensions are used to add non-enumerable, non-configurable methods bound to future waject instances.
+
+Internally, extensions are stored in an object, `extensions`, with the `interceptProperty` as the property name, and the extension's function as the value bound to a waject instance.
+
+**Source code:**
+```
+    let extensions = {};
+
+    for (let interceptProperty in this.constructor.extensions) {
+        extensions[interceptProperty] = this.constructor.extensions[interceptProperty].bind(this);
+    }
 ```
 
 #### *`[[waject]]`*`.`**`on`**`(`*`String`*`group,(`*`String`*`property,)`*`Function`*`callback)`
