@@ -52,6 +52,18 @@ Both traps follow this order of interception:
 * * `get` will return the extension function, bound to the waject instance.
 * * `set` will return false, and log a warning:
 * * * `Waject: Ignoring set to '${prop}' property, because it's an extension.`
+* **`"*"`** property is intercepted second. `*` represents **all**.
+* * Extensions named `*` will override this functionality.
+* * `get` will return a static copy of the target object, with every `get` listener resolved.
+* * `set` will do one of two things:
+* * * If the value is a *compatible* object:
+* * * * Assign each value of the compatible object to the target object.
+* * * If the value is a non-object, or non-compatible object:
+* * * * Assign each property of the target to the new value.
+* Any other property.
+* * `get` Cycle through `get` listeners bound to `prop`
+* * * If a listener exists:
+* * * * If the listener returns
 
 # Extensions
 Extensions are used to add non-enumerable, non-configurable methods bound to future waject instances.
