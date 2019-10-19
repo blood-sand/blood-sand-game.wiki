@@ -61,10 +61,15 @@ Both traps follow this order of interception:
 * * * If the value is a non-object, or non-compatible object:
 * * * * Assign each property of the target to the new value.
 * Any other property.
-* * `get` Cycle through `get` listeners bound to `prop`
-* * * If a listener exists:
-* * * * If the listener returns
-
+* * `get`
+* * * Default value to `target[key]`
+* * * Cycle through `get` listeners bound to `key`
+* * * Cycle through `get` listeners bound to all properties.
+* * * Return value.
+* * `set`
+* * * Cycle through `set` listeners bound to `key`
+* * * Cycle through `set` listeners bound to all properties.
+* * * Set `target[key]` to value and return it.
 # Extensions
 Extensions are used to add non-enumerable, non-configurable methods bound to future waject instances.
 
